@@ -8,17 +8,22 @@
         <h3>Forms</h3>
         <hr>
         <form action="submit_form.php" method="post" enctype="multipart/form-data" target="_blank" autocomplete="on"></form>
-            <label for="name">Name:</label><br>
-            <input type="text" id="name" name="name" required><br><br>
+            <label for="fname">First Name:</label><br>
+            <input type="text" id="fname" name="fname" required><br>
+            <label for="lname">Last Name:</label><br>
+            <input type="text" id="lname" name="lname" required><br><br>
+            
 
             <label for="title">Title:</label><br>
             
-            <label for="mr">Mr.</label>
             <input type="radio" id="mr" name="title" value="Mr.">
-            <label for="mrs">Mrs.</label>
+            <label for="mr">Mr.</label><br>
             <input type="radio" id="mrs" name="title" value="Mrs.">
-            <label for="ms">PhD.</label>
-            <input type="radio" id="PhD" name="title" value="PhD."><br><br>
+            <label for="mrs">Mrs.</label><br>
+            <input type="radio" id="ms" name="title" value="Ms.">
+            <label for="ms">Ms.</label><br>
+            <input type="radio" id="PhD" name="title" value="PhD.">
+            <label for="PhD">PhD.</label><br><br>
         
             <label for="birthdate">Birthdate:</label><br>
             <input type="date" id="birthdate" name="birthdate" required><br><br>
@@ -42,12 +47,19 @@
              <label for="file">Upload File:</label><br>
             <input type="file" id="file" accept="image/jpeg,image/png,pdf" name="file"><br><br>
 
-            <label for="subscribe">Subscribe to Newsletter:</label>
+            <label for="subscribe">Turn on Notifications:</label>
             <input type="checkbox" id="subscribe" name="subscribe"><br><br>
+
+            <h2>Color Picker</h2>
+            <p>The <strong>input type="color"</strong> element is used for input fields that should contain color values.</p>
+            <label for="favcolor">Select your favorite color:</label><br>
+            <input type="color" id="favcolor" name="favcolor" value="#ff0000">
 
              <label for="comments">Comments:</label><br>
             <textarea id="comments" name="comments" rows="4" cols="50"></textarea><br><br>
 
+            <input type="button" onclick="alert('Ibrahim Says Hi!')" value="Click Me">
+            <br><br>
             <input type="reset" value="Reset">
             <input type="submit" value="Submit"><br><br>
 

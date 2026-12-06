@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Canvas</title>
+    </head>
+    <body>
+
+        <h1>The HTML Canvas Element</h1>
+
+        <p>The canvas element is used to draw graphics on a web page:</p>
+        <canvas id="myCanvas" width="200" height="100" style="border:1px solid #320699;">
+            Your browser does not support the HTML5 canvas tag.
+        </canvas><br><br>
+
+        <script>
+            var c = document.getElementById("myCanvas");
+            var ctx = c.getContext("2d");
+            ctx.beginPath();
+            ctx.arc(100, 50, 40, 0, 2 * Math.PI);
+            ctx.stroke();
+        </script>
+
+    </body>

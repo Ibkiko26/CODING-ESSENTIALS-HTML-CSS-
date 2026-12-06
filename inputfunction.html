@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Input Form Attribute</title>
+    </head>
+    <body>
+
+        <h1>The input formaction attribute</h1>
+
+        <p>The formaction attribute specifies the URL to which the form data should be submitted:</p>
+        <form action="/action_page.php">
+            <label for="fname">First Name:</label><br>
+            <input type="text" id="fname" name="fname"><br><br>
+            <input type="submit" value="Submit">
+            <input type="submit" formaction="/action_page2.php" value="Submit as Admin">
+        </form>
+
+    </body>
+</html>

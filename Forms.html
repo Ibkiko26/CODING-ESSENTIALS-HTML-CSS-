@@ -8,10 +8,23 @@
         <h3>Forms</h3>
         <hr>
         <form action="submit_form.php" method="post" enctype="multipart/form-data" target="_blank" autocomplete="on"></form>
+
+            <label for="gsearch">Google Search:</label><br>
+            <input type="search" id="gsearch" name="gsearch" placeholder="Search Google"><br><br>
+
             <label for="fname">First Name:</label><br>
             <input type="text" id="fname" name="fname" required><br>
             <label for="lname">Last Name:</label><br>
             <input type="text" id="lname" name="lname" required><br><br>
+
+            <form action="/action_page.php" id="form1">
+            <label for="country">Country:</label><br>
+            <select id="country" name="country">
+                <option value="kenya">Kenya</option>
+                <option value="uganda">Uganda</option>
+                <option value="tanzania">Tanzania</option>
+                <option value="rwanda">Rwanda</option>
+            </select><br><br>
             
 
             <label for="title">Title:</label><br>
@@ -28,11 +41,14 @@
             <label for="birthdate">Birthdate:</label><br>
             <input type="date" id="birthdate" name="birthdate" required><br><br>
 
+            <label for="appt">Select a Time:</label><br>
+            <input type="time" id="appt" name="appt" required><br><br>
+
             <label for="email">Email:</label><br>
             <input type="email" id="email" placeholder="example@gmail.com" name="email" required><br><br>
 
             <label for="number">Phone Number:</label><br>
-            <input type="tel" id="number" placeholder="+254-123-456-789" name="number" required><br><br>
+            <input type="tel" id="number" placeholder="+254-123-456-789" name="number" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}$" required><br><br>
 
             <label for="password">Password:</label><br>
             <input type="password" id="password" name="password" required minlength="8"><br><br>
@@ -49,6 +65,12 @@
 
             <label for="subscribe">Turn on Notifications:</label>
             <input type="checkbox" id="subscribe" name="subscribe"><br><br>
+
+            <label for="vol">Volume (between 0 and 50):</label><br>
+            <input type="range" id="vol" name="vol" min="0" max="50" value="50"><br><br>
+
+            <label for="quantity">Quantity:</label><br>
+            <input type="number" id="quantity" name="quantity" min="0" max="100" step="10" value="20"><br><br>
 
             <h2>Color Picker</h2>
             <p>The <strong>input type="color"</strong> element is used for input fields that should contain color values.</p>

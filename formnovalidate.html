@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Input Formnovalidate Attribute</title>
+    </head>
+    <body>
+
+        <h1>The input formnovalidate attribute</h1>
+
+        <p>The formnovalidate attribute specifies that the form should not be validated when submitted:</p>
+        <form action="/action_page.php" method="get">
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+            <input type="submit" value="Submit">
+            <input type="submit" formnovalidate="formnovalidate" value="Submit without validation">
+        </form>
+
+    </body>

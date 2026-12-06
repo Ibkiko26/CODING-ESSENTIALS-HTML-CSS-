@@ -1,25 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
-<meta charset="UTF-8">
-    <head>
-        <title>AI Video Footages</title>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Video Footages</title>
     <link rel="icon" type="image/jpg" href="Images/Favicon.jpg">
-            <p style="font-weight: bold;">Below are some AI Generated Video Footages</p>
-            <hr>
-      
-            <p style="font-weight: bolder;">Beautiful Outdoor Scene
-            </p>
-      <a href="https://coverr.co/videos/a-man-walks-into-a-street-and-looks-around-confidently-z1qh1im2yq">     
-    <video
-    src="Videos/Outdoor_Scene.mp4" width="400" height="300" controls>
-    </video>
-    </a>
-        <p style="font-weight: bolder;">Aerial View of a River in a Forest</p>
-    <video src="Videos/River_aerial.mp4" width="400" height="300" controls>
+    <style>
+        .video-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .video-container video {
+            display: block;
+        }
+
+        .video-play-button {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            padding: 8px 14px;
+            border: 0;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .video-play-button[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+<body style="background-color: #6d6b6b; font-family: Arial, sans-serif; text-align: center;">
+    <p style="font-weight: bold;">Below are some AI Generated Video Footages</p>
+    <hr>
+
+    <p style="font-weight: bolder;">Beautiful Outdoor Scene</p>
+    <div class="video-container">
+        <video playsinline width="400" height="300" controls>
+            <source src="Videos/Outdoor_Scene.mp4" type="video/mp4">
+            Your browser does not support the video tag.
         </video>
-           <p style="font-weight: bolder;">A Woman Walking in Nature</p>
-    <video src="Videos/Woman_Nature.mp4" width="400" height="300" controls>
-    </video>
-    </html>
-    <body>
+        <button class="video-play-button" type="button" aria-label="Play Beautiful Outdoor Scene">Play</button>
+    </div>
+
+    <p style="font-weight: bolder;">Aerial View of a River in a Forest</p>
+    <div class="video-container">
+        <video playsinline width="400" height="300" controls>
+            <source src="Videos/River_aerial.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button class="video-play-button" type="button" aria-label="Play Aerial View of a River in a Forest">Play</button>
+    </div>
+
+    <p style="font-weight: bolder;">A Woman Walking in Nature</p>
+    <div class="video-container">
+        <video playsinline width="400" height="300" controls>
+            <source src="Videos/Woman_Nature.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button class="video-play-button" type="button" aria-label="Play A Woman Walking in Nature">Play</button>
+    </div>
+
+    <script>
+        const videos = document.querySelectorAll(".video-container video");
+
+        function pauseOtherVideos(currentVideo) {
+            videos.forEach(video => {
+                if (video !== currentVideo) {
+                    video.pause();
+                }
+            });
+        }
+
+        videos.forEach(video => {
+            const playButton = video.parentElement.querySelector(".video-play-button");
+
+            video.addEventListener("play", () => {
+                pauseOtherVideos(video);
+                playButton.hidden = true;
+            });
+
+            video.addEventListener("pause", () => {
+                playButton.hidden = false;
+            });
+
+            video.addEventListener("ended", () => {
+                playButton.hidden = false;
+            });
+
+            playButton.addEventListener("click", () => {
+                pauseOtherVideos(video);
+                video.play().catch(error => {
+                    console.error("Video playback failed:", error);
+                    playButton.hidden = false;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

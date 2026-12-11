@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag &amp; Drop</title>
+    <style>
+        #div1 {
+            box-sizing: border-box;
+            height: 100px;
+            width: 350px;
+            padding: 10px;
+            border: 1px solid #aaaaaa;
+        }
+    </style>
+    <script>
+        function dragstartHandler(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function dragoverHandler(ev) {
+            ev.preventDefault();
+        }
+
+        function dropHandler(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            ev.currentTarget.appendChild(document.getElementById(data));
+        }
+    </script>
+</head>
+<body>
+    <h1>Drag and Drop API</h1>
+
+        <p>Drag the image below into the box:</p>
+
+        <div id="div1" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)">
+
+        </div>
+
+        <div id="drag1" draggable="true" ondragstart="dragstartHandler(event)">
+            
+        </div>
+        <br>
+        <img id="dragme" src="Images/dragme.jpg" alt="Drag me" draggable="true" ondragstart="dragstartHandler(event)" width="336" height="100">
+
+    </body>
+    </html>
